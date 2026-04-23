@@ -1,0 +1,261 @@
+/* game.css */
+:root {
+    --neon-primary: #7f5af0;
+    --neon-secondary: #2cb67d;
+    --dark-bg: #16161a;
+    --text-primary: #fffffe;
+    --accent: #ff6b6b;
+    --glass-bg: rgba(22, 22, 26, 0.5);
+    --border-radius: 10px;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:url('../images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  /* Header Styles */
+  .game-header {
+    padding: 1rem 2rem;
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(127, 90, 240, 0.1);
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    background: linear-gradient(45deg, var(--neon-primary), var(--neon-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color:white;
+    font-weight: 700;
+    text-shadow: 0 0 30px rgba(127, 90, 240, 0.3);
+  }
+  
+  /* Game Info Section */
+  .game-info {
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background: var(--glass-bg);
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(127, 90, 240, 0.1);
+    backdrop-filter: blur(5px);
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  
+  .stats-container {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* Equal gap between all elements */
+  }
+  
+  #hearts {
+    display: inline-block;
+    padding-left: 0.3rem; /* Optical alignment fix */
+  }
+  
+  /* Main Game Container */
+  .game-container {
+    display: grid;
+    grid-template-columns:1fr 1fr;
+    height: calc(100vh - 80px);
+    padding: 6rem 2rem 2rem;
+    gap: 2rem;
+    position: relative;
+  }
+  
+  .game-container::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--neon-primary) 0%, transparent 70%);
+    opacity: 0.1;
+    animation: rotate 20s linear infinite;
+    z-index: -1;
+  }
+  
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  /* Image Section */
+  .image-section {
+    display: flex;
+    height: calc(100vh - 236px);
+    justify-content: center;
+    align-items: center;
+    background: var(--glass-bg);
+    border-radius: var(--border-radius);
+    border: 1px solid rgba(127, 90, 240, 0.1);
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+  
+  .puzzle-image {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--neon-primary);
+    box-shadow: 0 0 30px rgba(127, 90, 240, 0.2);
+  }
+  
+ /* Puzzle Grid */
+ .puzzle-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+.puzzle-grid {
+  display: grid;
+  gap: 3px;
+  width: 400px;
+  height: 400px;
+  background: var(--glass-bg);
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(127, 90, 240, 0.1);
+}
+
+  .letter-cell {
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  
+  .letter-cell:hover {
+    background: rgba(127, 90, 240, 0.1);
+  }
+  
+  .letter-cell.selected {
+    background: linear-gradient(45deg, var(--neon-primary), var(--neon-secondary));
+    transform: scale(0.95);
+    box-shadow: 0 0 10px rgba(127, 90, 240, 0.3);
+  }
+  
+  /* Buttons */
+  .btn, .dashboard-btn {
+    padding: 0.8rem 2rem;
+    background: linear-gradient(45deg, var(--neon-primary), var(--neon-secondary));
+    border: none;
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn::before, .dashboard-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.15),
+      transparent
+    );
+    transition: 0.5s;
+  }
+  
+  .btn:hover, .dashboard-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(127, 90, 240, 0.4);
+  }
+  
+  .btn:hover::before, .dashboard-btn:hover::before {
+    left: 100%;
+  }
+  
+  .btn:active, .dashboard-btn:active {
+    transform: translateY(0);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .game-container {
+      grid-template-columns: 1fr;
+      padding: 5rem 1rem 1rem;
+      gap: 1.5rem;
+    }
+  
+    .puzzle-grid {
+      width: 300px;
+      height: 300px;
+    }
+  
+    .game-info {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+  
+    .user-info, .stats-container {
+      gap: 1rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .game-header {
+      padding: 1rem;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  
+    .puzzle-grid {
+      width: 280px;
+      height: 280px;
+    }
+  
+    .btn, .dashboard-btn {
+      padding: 0.6rem 1.5rem;
+    }
+  
+    .stats-container {
+      gap: 0.8rem;
+    }
+  }
+  
